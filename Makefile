@@ -1,11 +1,14 @@
 .DEFAULT_GOAL := help
-.PHONY: help up down logs ps format lint-py typecheck-py test-py check-py lint-web typecheck-web check-web check
+.PHONY: help up down logs ps format lint-py typecheck-py test-py check-py lint-web typecheck-web check-web check install format-web
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-16s %s\n", $$1, $$2}'
 
 install: ## Install Python dependencies
 	uv sync
+
+format-web: ## Prettier format check
+	pnpm -C web run format:check
 
 # --- Docker (works after Step 6) ---
 up: ## Start all containers in the background
@@ -44,6 +47,6 @@ lint-web: ## ESLint
 typecheck-web: ## TypeScript type check
 	pnpm -C web exec tsc --noEmit
 
-check-web: lint-web typecheck-web ## All web checks
+check-web: lint-web typecheck-web format-web ## All web checks
 
 check: check-py check-web ## Everything, run before every commit or PR

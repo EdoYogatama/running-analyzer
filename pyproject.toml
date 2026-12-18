@@ -1,0 +1,50 @@
+[project]
+name = "running-analyzer"
+version = "0.0.0"
+description = "Workspace root: shared tooling config, never published"
+requires-python = ">=3.12"
+dependencies = ["runcore", "runapi"]
+
+[tool.uv.sources]
+runcore = { workspace = true }
+runapi = { workspace = true }
+
+[tool.ruff]
+line-length = 100
+src = ["core/src", "api/src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+files = ["core/src", "api/src"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+
+[[tool.mypy.overrides]]
+module = ["runcore.*"]
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+disallow_untyped_calls = true
+disallow_any_generics = true
+warn_return_any = true
+no_implicit_reexport = true
+
+[tool.pytest.ini_options]
+testpaths = ["core/src", "api/test"]
+addopts = ["--import-mode=importlib"]
+
+[tool.uv.workspace]
+members = [
+    "core",
+    "api",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+

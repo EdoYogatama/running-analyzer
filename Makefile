@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help up down logs ps format lint-py typecheck-py test-py check-py lint-web typecheck-web check-web check install format-web
+.PHONY: help up down logs ps format lint-py typecheck-py test-py check-py lint-web typecheck-web check-web check install format-web precommit
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-16s %s\n", $$1, $$2}'
@@ -50,3 +50,6 @@ typecheck-web: ## TypeScript type check
 check-web: lint-web typecheck-web format-web ## All web checks
 
 check: check-py check-web ## Everything, run before every commit or PR
+
+precommit: ## Run all pre-commit hooks on every file
+	uv run pre-commit run --all-files

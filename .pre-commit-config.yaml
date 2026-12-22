@@ -1,0 +1,30 @@
+exclude: ^(uv\.lock|web/pnpm-lock\.yaml)$
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: no-real-run-files
+        name: Block run files outside fixtures
+        language: fail
+        entry: "Run files (.fit/.gpx/.tcx) may only be committed inside a fixtures/ folder"
+        files: \.(fit|gpx|tcx)$
+        exclude: (^|/)fixtures/

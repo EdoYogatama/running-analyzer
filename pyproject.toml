@@ -3,7 +3,10 @@ name = "running-analyzer"
 version = "0.0.0"
 description = "Workspace root: shared tooling config, never published"
 requires-python = ">=3.12"
-dependencies = ["runcore", "runapi"]
+dependencies = [
+    "runcore",
+    "runapi",
+]
 
 [tool.uv.sources]
 runcore = { workspace = true }
@@ -47,4 +50,3 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.8",
 ]
-

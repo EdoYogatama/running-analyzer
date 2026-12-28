@@ -35,7 +35,7 @@ warn_return_any = true
 no_implicit_reexport = true
 
 [tool.pytest.ini_options]
-testpaths = ["core/src", "api/test"]
+testpaths = ["core/src", "api/tests"]
 addopts = ["--import-mode=importlib"]
 
 [tool.uv.workspace]

@@ -8,7 +8,7 @@ install: ## Install Python dependencies
 	uv sync
 
 format-web: ## Prettier format check
-	pnpm -C web run format:check
+	pnpm -C web run format:check --write
 
 # --- Docker (works after Step 6) ---
 up: ## Start all containers in the background

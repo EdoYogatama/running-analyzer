@@ -45,7 +45,7 @@ lint-web: ## ESLint
 	pnpm -C web lint
 
 typecheck-web: ## TypeScript type check
-	pnpm -C web exec tsc --noEmit
+	pnpm -C web exec next typegen && pnpm -C web exec tsc --noEmit
 
 check-web: lint-web typecheck-web format-web ## All web checks
 
